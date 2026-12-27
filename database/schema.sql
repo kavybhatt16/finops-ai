@@ -1,9 +1,17 @@
-
 CREATE TABLE policies (
     policy_number VARCHAR(50) PRIMARY KEY,
     customer_name VARCHAR(100) NOT NULL,
     policy_type VARCHAR(50) NOT NULL,
-    is_active BOOLEAN NOT NULL DEFAULT TRUE
+    is_active BOOLEAN NOT NULL DEFAULT TRUE,
+    coverage_start_date DATE NOT NULL,
+    coverage_end_date DATE NOT NULL,
+    claim_reporting_days INTEGER NOT NULL,
+
+    CONSTRAINT valid_coverage_period
+        CHECK (coverage_end_date >= coverage_start_date),
+
+    CONSTRAINT valid_reporting_days
+        CHECK (claim_reporting_days > 0)
 );
 
 CREATE TABLE claims (
